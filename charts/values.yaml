@@ -61,6 +61,14 @@ redis:
             component: infisical
             app: infisical-standalone
 
+# Own CNPG cluster "infisical-cnpg-cluster" from the cnpg-cluster dependency (3 instances, 10Gi data).
+# CNPG generates the owner Secret infisical-cnpg-cluster-app (database app, owner app);
+# cluster-config points the DB env at it. No Infisical secret is needed to start the database.
+cnpg-cluster:
+  walStorage:
+    # WAL need is small (low write rate); the chart derives the WAL limits from this size.
+    size: 2Gi
+
 # Values passed to the upstream infisical-standalone dependency (used as-is, never forked).
 infisical-standalone:
   infisical:

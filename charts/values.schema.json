@@ -66,6 +66,7 @@
         "middlewares": { "$ref": "#/definitions/middlewares" }
       }
     },
+    "cnpg-cluster": { "type": "object" },
     "infisical-standalone": { "type": "object" }
   }
 }

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add our `cnpg-cluster` chart as a dependency, so Infisical has its own CNPG cluster `infisical-cnpg-cluster` (3 instances, 10Gi data, 2Gi WAL). CNPG generates the database Secret `infisical-cnpg-cluster-app`, so the database does not need Infisical to start ([DEVSECOPS-213](https://raulstechtips.atlassian.net/browse/DEVSECOPS-213)).
+
 ### Changed
 
 ### Fixed

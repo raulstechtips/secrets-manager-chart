@@ -13,10 +13,26 @@ The wrapper owns these resources:
 - An optional Traefik IngressRoute (`ingressRoute.enabled`).
 
 Infisical's Deployment, Service and ServiceAccount come from the upstream chart.
-The upstream Ingress, bundled PostgreSQL and Bitnami Redis are off. The database is CNPG.
+The upstream Ingress, bundled PostgreSQL and Bitnami Redis are off.
+The wrapper installs our `cnpg-cluster` chart as a dependency, so Infisical has its own CNPG cluster (see Database dependency).
 The wrapper installs our custom Redis chart as a separate dependency, pinned to
 `0.1.0-main-4353890-1` from
 `oci://ghcr.io/raulstechtips/charts`.
+
+## Database dependency
+
+The `cnpg-cluster` dependency creates the CNPG cluster `infisical-cnpg-cluster` in the release namespace:
+
+- 3 instances, one per node, with a switchover on updates.
+- 10Gi data and 2Gi WAL storage (Longhorn local). The chart calculates the Postgres and WAL parameters from the limits and the WAL size.
+- TLS from the internal CA, daily volume snapshot backups with 14-day retention.
+- `initdb` creates database `app` with owner `app`. CNPG generates the password and writes the Secret `infisical-cnpg-cluster-app` (`username`, `password`, `host`, `port`, `dbname`, `uri`).
+
+The database needs no Infisical secret to start, so Infisical does not depend on itself.
+`cluster-config/apps/dev/infisical.yaml` points Infisical at `infisical-cnpg-cluster-rw` and reads `DB_USER` and `DB_PASSWORD` from `infisical-cnpg-cluster-app`.
+If CNPG generates a new password (for example after a restore), restart the Infisical pods, because they read it as environment variables.
+
+A new cluster starts with an empty `app` database. To move data in, keep Infisical at 0 replicas, sync only the CNPG objects, and restore with `platform-operations/scripts/cnpg/copy.sh` before Infisical starts.
 
 ## Redis dependency
 
@@ -107,6 +123,7 @@ Defaults are in `charts/values.yaml`. Environment values go in cluster-config.
 | `ingressRoute.entryPoints` | `[websecure]` | Traefik entry points. |
 | `ingressRoute.ingressClass` | `traefik-external` | Value of the `kubernetes.io/ingress.class` annotation. |
 | `ingressRoute.middlewares` | `[]` | List of `{name, namespace}`. |
+| `cnpg-cluster.*` | `walStorage.size: 2Gi`, other keys from the cnpg-cluster chart | Values for the CNPG cluster `infisical-cnpg-cluster`. |
 | `infisical-standalone.infisical.kubeSecretRef` | `infisical-bootstrap` | envFrom Secret with `ENCRYPTION_KEY` and `AUTH_SECRET`. Created by hand (see Before first install). |
 | `infisical-standalone.infisical.extraEnv` | `[]` | cluster-config owns the complete environment list (`SITE_URL`, DB, Redis, SMTP). |
 | `infisical-standalone.ingress.enabled` | `false` | Upstream Ingress off. The IngressRoute does routing. |
@@ -170,7 +187,7 @@ Merge that PR only when you intend to sync it. Merging changes what the next syn
 
 Do these in order. Each step has a check.
 
-There is no CNPG backup of `pg-infisical` today. Without the database, the keys alone bring back an empty Infisical. Backups are a follow-up ticket.
+The `infisical-cnpg-cluster` database has daily volume snapshot backups. Without the database, the keys alone bring back an empty Infisical.
 
 1. Argo CD is installed (public `argocd` chart).
    ```sh
@@ -189,10 +206,11 @@ There is no CNPG backup of `pg-infisical` today. Without the database, the keys 
    ```sh
    kubectl -n infisical get secret github-registry-secret
    ```
-5. CNPG cluster `pg-prod` runs with database `pg-infisical` and role `infisical-pg-admin`. `pg-infisical-database-credentials-secret` is reflected into `infisical`.
+5. The CNPG operator runs. The release creates `infisical-cnpg-cluster` and its Secret `infisical-cnpg-cluster-app`. To bring back data, sync only the CNPG objects first and restore into database `app` with `copy.sh` before Infisical starts (see Database dependency).
    ```sh
-   kubectl -n prod get cluster pg-prod
-   kubectl -n infisical get secret pg-infisical-database-credentials-secret
+   kubectl -n cnpg-system get deploy cnpg-controller-manager
+   kubectl -n infisical get cluster infisical-cnpg-cluster
+   kubectl -n infisical get secret infisical-cnpg-cluster-app
    ```
 6. The CA Secret for `verify-ca` exists in `infisical`.
    ```sh
