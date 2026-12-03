@@ -7,6 +7,9 @@ dependencies:
   - name: redis
     version: 0.1.0-main-4353890-1
     repository: oci://ghcr.io/raulstechtips/charts
+  - name: cnpg-cluster
+    version: 0.2.0-feature-devsecops-213-adeeead-5116e3b-1
+    repository: oci://ghcr.io/raulstechtips/charts
   - name: infisical-standalone
     version: 1.10.0
     repository: https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/
