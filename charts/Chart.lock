@@ -4,9 +4,9 @@ dependencies:
   version: 0.1.0-main-4353890-1
 - name: cnpg-cluster
   repository: oci://ghcr.io/raulstechtips/charts
-  version: 0.2.0-feature-devsecops-213-adeeead-5116e3b-1
+  version: 0.2.0-main-60e1817-6
 - name: infisical-standalone
   repository: https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/
   version: 1.10.0
-digest: sha256:8dccfc981fe2fedb5225f54de3a5fbdf37c9244d7eba18b1bd3ae2ccc37e156d
-generated: "2026-12-03T00:43:06.23836-05:00"
+digest: sha256:e5324371dbc44c90e36d4a6d4e6b4e41820281560834d4744a1aba9ea474e4c7
+generated: "2026-12-06T13:10:53.348775-05:00"

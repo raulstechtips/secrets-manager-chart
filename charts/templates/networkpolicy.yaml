@@ -1,0 +1,87 @@
+{{- if eq (include "infisical-wrapper.activeProfile" .) "prod" }}
+{{- /*
+prod only: deny all traffic to and from the Infisical pods, then allow only what Infisical needs.
+Other profiles (dev) render no NetworkPolicy.
+*/ -}}
+{{- $np := .Values.networkPolicy }}
+{{- $cnpg := index .Values "cnpg-cluster" | default dict }}
+{{- $cnpgName := $cnpg.fullnameOverride | default (printf "%s-cnpg-cluster" .Release.Name) }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-infisical
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "infisical-wrapper.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app: infisical-standalone
+      component: infisical
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Every client (browser, operator, gateways) comes through Traefik.
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ $np.traefik.namespace }}
+          podSelector:
+            matchLabels:
+              {{- toYaml $np.traefik.podLabels | nindent 14 }}
+      ports:
+        - { port: 8080, protocol: TCP }
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - { port: 53, protocol: UDP }
+        - { port: 53, protocol: TCP }
+    # Own Postgres (cnpg-cluster dependency).
+    - to:
+        - podSelector:
+            matchLabels:
+              cnpg.io/cluster: {{ $cnpgName }}
+      ports:
+        - { port: 5432, protocol: TCP }
+    # Own Redis (redis dependency).
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: redis
+              app.kubernetes.io/instance: {{ .Release.Name }}
+      ports:
+        - { port: 6379, protocol: TCP }
+    # Gateways (direct-listen, reached through their LoadBalancer addresses).
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ $np.gateways.namespace }}
+          podSelector:
+            matchLabels:
+              {{- toYaml $np.gateways.podLabels | nindent 14 }}
+      ports:
+        - { port: {{ $np.gateways.port }}, protocol: TCP }
+    # Apps behind Traefik by their public host names (for example Keycloak SSO).
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ $np.traefik.namespace }}
+          podSelector:
+            matchLabels:
+              {{- toYaml $np.traefik.podLabels | nindent 14 }}
+      ports:
+        - { port: {{ $np.traefik.websecurePort }}, protocol: TCP }
+    # Public internet only (SMTP, external apps). Private and link-local ranges stay blocked.
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              {{- toYaml $np.publicEgress.except | nindent 14 }}
+{{- end }}

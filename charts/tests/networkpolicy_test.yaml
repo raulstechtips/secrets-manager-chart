@@ -1,0 +1,101 @@
+suite: Infisical NetworkPolicy and hardening (prod profile)
+release:
+  name: infisical
+  namespace: infisical
+tests:
+  - it: renders no NetworkPolicy for the dev profile
+    template: templates/networkpolicy.yaml
+    set:
+      global.activeProfile: dev
+    asserts:
+      - hasDocuments: { count: 0 }
+
+  - it: lets global.activeProfile win over activeProfile
+    template: templates/networkpolicy.yaml
+    set:
+      activeProfile: dev
+      global.activeProfile: prod
+    asserts:
+      - hasDocuments: { count: 1 }
+
+  - it: allows ingress to the Infisical pods only from Traefik on 8080
+    template: templates/networkpolicy.yaml
+    asserts:
+      - isKind: { of: NetworkPolicy }
+      - equal: { path: spec.podSelector.matchLabels, value: { app: infisical-standalone, component: infisical } }
+      - equal: { path: spec.policyTypes, value: [Ingress, Egress] }
+      - equal:
+          path: spec.ingress
+          value:
+            - from:
+                - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: traefik } }
+                  podSelector: { matchLabels: { app.kubernetes.io/name: traefik } }
+              ports:
+                - { port: 8080, protocol: TCP }
+
+  - it: allows egress to DNS, own Postgres, own Redis, gateways, Traefik and public internet only
+    template: templates/networkpolicy.yaml
+    asserts:
+      - equal:
+          path: spec.egress
+          value:
+            - to:
+                - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } }
+                  podSelector: { matchLabels: { k8s-app: kube-dns } }
+              ports:
+                - { port: 53, protocol: UDP }
+                - { port: 53, protocol: TCP }
+            - to:
+                - podSelector: { matchLabels: { cnpg.io/cluster: infisical-cnpg-cluster } }
+              ports:
+                - { port: 5432, protocol: TCP }
+            - to:
+                - podSelector: { matchLabels: { app.kubernetes.io/name: redis, app.kubernetes.io/instance: infisical } }
+              ports:
+                - { port: 6379, protocol: TCP }
+            - to:
+                - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: infisical-gateway } }
+                  podSelector: { matchLabels: { app.kubernetes.io/name: infisical-gateway } }
+              ports:
+                - { port: 8443, protocol: TCP }
+            - to:
+                - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: traefik } }
+                  podSelector: { matchLabels: { app.kubernetes.io/name: traefik } }
+              ports:
+                - { port: 8443, protocol: TCP }
+            - to:
+                - ipBlock:
+                    cidr: 0.0.0.0/0
+                    except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16]
+
+  - it: lets only the Infisical pods connect to the database
+    template: charts/cnpg-cluster/templates/networkpolicy.yaml
+    documentIndex: 0
+    asserts:
+      - contains:
+          path: spec.ingress
+          content:
+            from:
+              - podSelector: { matchLabels: { app: infisical-standalone, component: infisical } }
+            ports:
+              - { port: 5432, protocol: TCP }
+
+  - it: passes global.activeProfile dev to the database chart
+    template: charts/cnpg-cluster/templates/networkpolicy.yaml
+    set:
+      global.activeProfile: dev
+    asserts:
+      - hasDocuments: { count: 0 }
+
+  - it: runs Infisical with a read-only root filesystem and a writable /tmp
+    template: charts/infisical-standalone/templates/infisical.yaml
+    documentIndex: 0
+    asserts:
+      - equal: { path: "spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem", value: true }
+      - equal: { path: "spec.template.spec.containers[0].securityContext.runAsNonRoot", value: true }
+      - contains:
+          path: spec.template.spec.volumes
+          content: { name: tmp, emptyDir: {} }
+      - contains:
+          path: "spec.template.spec.containers[0].volumeMounts"
+          content: { name: tmp, mountPath: /tmp }

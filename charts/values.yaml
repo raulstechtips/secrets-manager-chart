@@ -1,6 +1,33 @@
 # Wrapper chart defaults. No environment-specific values live here; set them in cluster-config.
 # This file is not templated. YAML anchors only work within one file.
 
+# prod -> render the NetworkPolicy (templates/networkpolicy.yaml). dev -> no NetworkPolicy.
+# Set global.activeProfile in cluster-config: it wins over this value and also reaches cnpg-cluster.
+activeProfile: prod
+
+# Used only when the active profile is prod. The Infisical pods get a default deny, then:
+# ingress 8080 from Traefik; egress to DNS, own Postgres, own Redis, the gateways,
+# Traefik (apps by public host name) and public internet addresses.
+networkPolicy:
+  traefik:
+    namespace: traefik
+    podLabels:
+      app.kubernetes.io/name: traefik
+    # Traefik container port behind the websecure entry point (443 on the LoadBalancer).
+    websecurePort: 8443
+  gateways:
+    namespace: infisical-gateway
+    podLabels:
+      app.kubernetes.io/name: infisical-gateway
+    port: 8443
+  publicEgress:
+    # Address ranges blocked inside the public internet rule (private and link-local).
+    except:
+      - 10.0.0.0/8
+      - 172.16.0.0/12
+      - 192.168.0.0/16
+      - 169.254.0.0/16
+
 # The wrapper's Infisical operator connection (same shape as the jenkins chart).
 infisical:
   # InfisicalAuth reference used by the SMTP InfisicalStaticSecret.
@@ -68,6 +95,12 @@ cnpg-cluster:
   walStorage:
     # WAL need is small (low write rate); the chart derives the WAL limits from this size.
     size: 2Gi
+  # Only the Infisical pods may connect to the database (prod profile).
+  networkPolicy:
+    clients:
+      - matchLabels:
+          app: infisical-standalone
+          component: infisical
 
 # Values passed to the upstream infisical-standalone dependency (used as-is, never forked).
 infisical-standalone:
@@ -75,8 +108,18 @@ infisical-standalone:
     # Secret supplying ENCRYPTION_KEY and AUTH_SECRET via envFrom.
     # Create it by hand from NordPass before the first install (see README).
     kubeSecretRef: infisical-bootstrap
+    # Read-only root filesystem. The app writes only to /tmp (node compile cache).
+    containerSecurityContext:
+      readOnlyRootFilesystem: true
     # Lists replace wholesale. cluster-config supplies the complete environment
     # and extraVolumes/extraVolumeMounts lists, including Redis TLS settings.
+    # A list in cluster-config must keep the tmp entries, or the read-only root breaks the app.
+    extraVolumes:
+      - name: tmp
+        emptyDir: {}
+    extraVolumeMounts:
+      - name: tmp
+        mountPath: /tmp
     extraEnv: []
   ingress:
     # Upstream Ingress off; routing is the wrapper IngressRoute.

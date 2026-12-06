@@ -66,6 +66,48 @@
         "middlewares": { "$ref": "#/definitions/middlewares" }
       }
     },
+    "activeProfile": { "enum": ["prod", "dev"] },
+    "global": {
+      "type": "object",
+      "properties": {
+        "activeProfile": { "enum": ["prod", "dev"] }
+      }
+    },
+    "networkPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["traefik", "gateways", "publicEgress"],
+      "properties": {
+        "traefik": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["namespace", "podLabels", "websecurePort"],
+          "properties": {
+            "namespace": { "type": "string", "minLength": 1 },
+            "podLabels": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string" } },
+            "websecurePort": { "type": "integer", "minimum": 1, "maximum": 65535 }
+          }
+        },
+        "gateways": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["namespace", "podLabels", "port"],
+          "properties": {
+            "namespace": { "type": "string", "minLength": 1 },
+            "podLabels": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string" } },
+            "port": { "type": "integer", "minimum": 1, "maximum": 65535 }
+          }
+        },
+        "publicEgress": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["except"],
+          "properties": {
+            "except": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        }
+      }
+    },
     "cnpg-cluster": { "type": "object" },
     "infisical-standalone": { "type": "object" }
   }
