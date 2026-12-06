@@ -108,6 +108,10 @@ Defaults are in `charts/values.yaml`. Environment values go in cluster-config.
 
 | Key | Default | Meaning |
 | --- | --- | --- |
+| `activeProfile` | `prod` | `prod` renders the NetworkPolicy. `dev` renders none. `global.activeProfile` wins and also reaches `cnpg-cluster`. |
+| `networkPolicy.traefik.*` | `traefik`, `app.kubernetes.io/name: traefik`, `websecurePort: 8443` | Traefik pods: the only ingress source, and an egress target for apps by public host name. |
+| `networkPolicy.gateways.*` | `infisical-gateway`, `app.kubernetes.io/name: infisical-gateway`, `8443` | Gateway pods that Infisical connects to. |
+| `networkPolicy.publicEgress.except` | RFC 1918 and link-local ranges | Ranges blocked in the public internet egress rule. |
 | `infisical.authRef.name` | `""` | `InfisicalAuth` used by the SMTP `InfisicalStaticSecret`. Required when `smtp.enabled`. |
 | `infisical.authRef.namespace` | `""` | Namespace of that `InfisicalAuth`. Required when `smtp.enabled`. |
 | `infisical.projectSlug` | `""` | Infisical project holding the SMTP secrets. Required when `smtp.enabled`. |
@@ -125,6 +129,8 @@ Defaults are in `charts/values.yaml`. Environment values go in cluster-config.
 | `ingressRoute.middlewares` | `[]` | List of `{name, namespace}`. |
 | `cnpg-cluster.*` | `walStorage.size: 2Gi`, other keys from the cnpg-cluster chart | Values for the CNPG cluster `infisical-cnpg-cluster`. |
 | `infisical-standalone.infisical.kubeSecretRef` | `infisical-bootstrap` | envFrom Secret with `ENCRYPTION_KEY` and `AUTH_SECRET`. Created by hand (see Before first install). |
+| `infisical-standalone.infisical.containerSecurityContext.readOnlyRootFilesystem` | `true` | Read-only root. The app writes only to `/tmp`. |
+| `infisical-standalone.infisical.extraVolumes` / `.extraVolumeMounts` | `tmp` emptyDir on `/tmp` | A cluster-config list replaces this one, so it must keep the `tmp` entries. |
 | `infisical-standalone.infisical.extraEnv` | `[]` | cluster-config owns the complete environment list (`SITE_URL`, DB, Redis, SMTP). |
 | `infisical-standalone.ingress.enabled` | `false` | Upstream Ingress off. The IngressRoute does routing. |
 | `infisical-standalone.ingress.nginx.enabled` | `false` | Upstream ingress-nginx dependency off. |

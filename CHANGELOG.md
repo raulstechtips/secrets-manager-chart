@@ -11,7 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Add our `cnpg-cluster` chart as a dependency, so Infisical has its own CNPG cluster `infisical-cnpg-cluster` (3 instances, 10Gi data, 2Gi WAL). CNPG generates the database Secret `infisical-cnpg-cluster-app`, so the database does not need Infisical to start ([DEVSECOPS-213](https://raulstechtips.atlassian.net/browse/DEVSECOPS-213)).
 
+- Add `activeProfile` (default `prod`, `global.activeProfile` wins). With `prod`, a NetworkPolicy denies all traffic to and from the Infisical pods except: ingress 8080 from Traefik; egress to DNS, the own Postgres and Redis, the gateways, Traefik, and public internet addresses (private and link-local ranges blocked). The `cnpg-cluster` dependency lets only the Infisical pods connect to the database ([DEVSECOPS-235](https://raulstechtips.atlassian.net/browse/DEVSECOPS-235)).
+
 ### Changed
+
+- Infisical runs with a read-only root filesystem and an `emptyDir` on `/tmp`. A cluster-config values file that sets `extraVolumes` or `extraVolumeMounts` must keep the `tmp` entries ([DEVSECOPS-235](https://raulstechtips.atlassian.net/browse/DEVSECOPS-235)).
+- Bump `cnpg-cluster` to the version with NetworkPolicies ([DEVSECOPS-235](https://raulstechtips.atlassian.net/browse/DEVSECOPS-235)).
 
 ### Fixed
 
