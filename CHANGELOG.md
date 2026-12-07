@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Turn off the dev Argo CD deploy step (`argo-deploy: false`). The dev Application was removed from cluster-config, so the step would fail because `argo/dev/infisical.yaml` is missing ([DEVSECOPS-235](https://raulstechtips.atlassian.net/browse/DEVSECOPS-235)).
 - Infisical runs with a read-only root filesystem and an `emptyDir` on `/tmp`. A cluster-config values file that sets `extraVolumes` or `extraVolumeMounts` must keep the `tmp` entries ([DEVSECOPS-235](https://raulstechtips.atlassian.net/browse/DEVSECOPS-235)).
 - Bump `cnpg-cluster` to `0.2.0-main-60e1817-6`, the version with NetworkPolicies ([DEVSECOPS-235](https://raulstechtips.atlassian.net/browse/DEVSECOPS-235)).
 
