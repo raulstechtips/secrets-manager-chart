@@ -8,4 +8,4 @@ project-config:
     trivy-scan: true
     opengrep-scan: true
     helm-package-upload: true
-    argo-deploy: true
+    argo-deploy: false
