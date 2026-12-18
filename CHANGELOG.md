@@ -21,6 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [DEVSECOPS-220](https://raulstechtips.atlassian.net/browse/DEVSECOPS-220)
+    - Bump infisical chart version to v1.12.16
+    - Bump cnpg-cluster chart version to 1.0.0
+    - Bump redis chart version to 0.1.0
+    - Bump infisical image version to v0.167.25-release-7f0f1-1
+    - Bump `jenkins-shared-library` to 1.2.0
+
 - [DEVSECOPS-239](https://raulstechtips.atlassian.net/browse/DEVSECOPS-239)
     - Set `argo-release-targets` in `project-pipeline-config.yaml`. When `argo-deploy` is on, a release opens a `cluster-config` pull request for `argo/prod/infisical.yaml`. The library no longer uses `project-name` as a default target.
 
