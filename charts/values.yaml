@@ -107,7 +107,7 @@ infisical-standalone:
   infisical:
     image:
       repository: ghcr.io/raulstechtips/secrets-manager
-      tag: v0.167.25-release-7f0f1-1
+      tag: v0.167.26-release-1adf6-1
     # Secret supplying ENCRYPTION_KEY and AUTH_SECRET via envFrom.
     # Create it by hand from NordPass before the first install (see README).
     kubeSecretRef: infisical-bootstrap
