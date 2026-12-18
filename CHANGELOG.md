@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changed
+
+- [DEVSECOPS-250](https://raulstechtips.atlassian.net/browse/DEVSECOPS-250)
+  - Upgrade `jenkins-shared-library` from `1.1.0` to `1.2.0`.
+
+- Hotfix: Upgrade `jenkins-shared-library` from `1.0.0` to `1.1.0`.
+
+### Fixed
+
+## [1.0.0] - 2026-12-12
+
+### Added
+
 - [DEVSECOPS-245](https://raulstechtips.atlassian.net/browse/DEVSECOPS-245)
     - Fix CHANGELOG format.
     - Update Shared Jenkins Library to 1.0.0
@@ -36,8 +49,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Infisical runs with a read-only root filesystem and an `emptyDir` on `/tmp`. A cluster-config values file that sets `extraVolumes` or `extraVolumeMounts` must keep the `tmp` entries.
     - Bump `cnpg-cluster` to `0.2.0-main-60e1817-6`, the version with NetworkPolicies.
 
-### Fixed
-
 ## [0.1.0] - 2026-11-08
 
 ### Changed
@@ -45,5 +56,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [DEVSECOPS-190](https://raulstechtips.atlassian.net/browse/DEVSECOPS-190)
     - Add our custom Redis chart as a dependency.
 
-[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/0.1.0...HEAD
+[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/0.1.0...1.0.0
 [0.1.0]: https://github.com/raulstechtips/secrets-manager-chart/releases/tag/0.1.0
