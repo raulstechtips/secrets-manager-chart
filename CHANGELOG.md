@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+### Fixed
+
+## [1.1.0] - 2026-12-18
+
+### Changed
+
 - [DEVSECOPS-220](https://raulstechtips.atlassian.net/browse/DEVSECOPS-220)
     - Bump redis chart version to 0.1.0
     - Bump cnpg-cluster chart version to 1.0.0
@@ -21,8 +27,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Upgrade `jenkins-shared-library` from `1.1.0` to `1.2.0`.
 
 - Hotfix: Upgrade `jenkins-shared-library` from `1.0.0` to `1.1.0`.
-
-### Fixed
 
 ## [1.0.0] - 2026-12-12
 
@@ -55,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [DEVSECOPS-190](https://raulstechtips.atlassian.net/browse/DEVSECOPS-190)
     - Add our custom Redis chart as a dependency.
 
-[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/0.1.0...1.0.0
 [0.1.0]: https://github.com/raulstechtips/secrets-manager-chart/releases/tag/0.1.0
