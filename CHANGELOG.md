@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [DEVSECOPS-220](https://raulstechtips.atlassian.net/browse/DEVSECOPS-220)
+    - Bump redis chart version to 0.1.0
+    - Bump cnpg-cluster chart version to 1.0.0
+    - Bump infisical chart version to v1.12.16
+    - Bump infisical image version to v0.167.26-release-1adf6-1
+
 - [DEVSECOPS-250](https://raulstechtips.atlassian.net/browse/DEVSECOPS-250)
   - Upgrade `jenkins-shared-library` from `1.1.0` to `1.2.0`.
 

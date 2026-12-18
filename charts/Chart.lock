@@ -1,12 +1,12 @@
 dependencies:
 - name: redis
   repository: oci://ghcr.io/raulstechtips/charts
-  version: 0.1.0-main-4353890-1
+  version: 0.1.0
 - name: cnpg-cluster
   repository: oci://ghcr.io/raulstechtips/charts
-  version: 0.2.0-main-60e1817-6
+  version: 1.0.0
 - name: infisical-standalone
   repository: https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/
-  version: 1.10.0
-digest: sha256:e5324371dbc44c90e36d4a6d4e6b4e41820281560834d4744a1aba9ea474e4c7
-generated: "2026-12-06T13:10:53.348775-05:00"
+  version: 1.12.16
+digest: sha256:8a5427383bd20143d784b0c26325bc78af82b2690474e29853f53a2fd94f3fd9
+generated: "2026-12-17T19:07:55.742179-05:00"
