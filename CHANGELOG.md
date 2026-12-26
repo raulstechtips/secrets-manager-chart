@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [DEVSECOPS-251](https://raulstechtips.atlassian.net/browse/DEVSECOPS-251)
+  - Upgrade the `cnpg-cluster` chart from `1.0.0` to `1.0.1`. The database certificate is now valid for 90 days instead of 1 year.
+
 ### Fixed
 
 ## [1.1.0] - 2026-12-18
