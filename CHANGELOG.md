@@ -11,10 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+### Fixed
+
+## [1.1.1] - 2026-12-26
+
+### Changed
+
 - [DEVSECOPS-251](https://raulstechtips.atlassian.net/browse/DEVSECOPS-251)
   - Upgrade the `cnpg-cluster` chart from `1.0.0` to `1.0.1`. The database certificate is now valid for 90 days instead of 1 year.
-
-### Fixed
 
 ## [1.1.0] - 2026-12-18
 
@@ -62,7 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [DEVSECOPS-190](https://raulstechtips.atlassian.net/browse/DEVSECOPS-190)
     - Add our custom Redis chart as a dependency.
 
-[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.1.0...HEAD
+[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.1.1...HEAD
+[1.1.1]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.1.0...1.1.1
 [1.1.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/0.1.0...1.0.0
 [0.1.0]: https://github.com/raulstechtips/secrets-manager-chart/releases/tag/0.1.0
