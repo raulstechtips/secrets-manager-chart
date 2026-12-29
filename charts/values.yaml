@@ -92,6 +92,9 @@ redis:
 # CNPG generates the owner Secret infisical-cnpg-cluster-app (database app, owner app);
 # cluster-config points the DB env at it. No Infisical secret is needed to start the database.
 cnpg-cluster:
+  # PostgreSQL version. Release each major version alone, after a new full backup.
+  # 17.12 is the step between 17.4 (Debian 11) and 18: a major upgrade needs the same Debian version on both sides.
+  image: ghcr.io/cloudnative-pg/postgresql:17.12-system-trixie
   walStorage:
     # WAL need is small (low write rate); the chart derives the WAL limits from this size.
     size: 2Gi

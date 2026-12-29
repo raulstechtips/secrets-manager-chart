@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [DEVSECOPS-31](https://raulstechtips.atlassian.net/browse/DEVSECOPS-31)
+  - Set the PostgreSQL version of the database in this chart, to `17.12-system-trixie`. Before, the `cnpg-cluster` chart default applied, and `cluster-config` set 17.4 for prod. A `cnpg-cluster.image` value in `cluster-config` still wins.
+
 ### Fixed
 
 ## [1.2.0] - 2026-12-29
