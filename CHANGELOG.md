@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependency updates
+  - Upgrade the `cnpg-cluster` chart from `1.1.0-feature-253-08fb4-2` to `1.1.0`.
+  - Upgrade the `infisical-standalone` chart from `1.12.16` to `1.12.19`.
+  - Upgrade `jenkins-shared-library` from `1.2.0` to `1.3.0`.
+
 - Dependency upgrade:
     - Upgrade infisical from `v0.167.26-release-1adf6-1` to `v0.167.29-release-da068-1`
 

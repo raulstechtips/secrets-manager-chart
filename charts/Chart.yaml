@@ -8,8 +8,8 @@ dependencies:
     version: 0.1.0
     repository: oci://ghcr.io/raulstechtips/charts
   - name: cnpg-cluster
-    version: 1.1.0-feature-253-08fb4-2
+    version: 1.1.0
     repository: oci://ghcr.io/raulstechtips/charts
   - name: infisical-standalone
-    version: 1.12.16
+    version: 1.12.19
     repository: https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/
