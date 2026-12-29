@@ -25,7 +25,7 @@ The `cnpg-cluster` dependency creates the CNPG cluster `infisical-cnpg-cluster` 
 
 - 3 instances, one per node, with a switchover on updates.
 - 10Gi data and 2Gi WAL storage (Longhorn local). The chart calculates the Postgres and WAL parameters from the limits and the WAL size.
-- TLS from the internal CA, daily volume snapshot backups with 14-day retention.
+- TLS from the internal CA, daily Longhorn volume snapshot backups with 14-day retention. For backups to S3, set `cnpg-cluster.barmanCloudBackup.enabled: true` and `cnpg-cluster.backup.enabled: false`, and use a WAL volume of 5Gi. The `cnpg-cluster` README has the migration and restore steps.
 - `initdb` creates database `app` with owner `app`. CNPG generates the password and writes the Secret `infisical-cnpg-cluster-app` (`username`, `password`, `host`, `port`, `dbname`, `uri`).
 
 The database needs no Infisical secret to start, so Infisical does not depend on itself.
@@ -193,7 +193,7 @@ Merge that PR only when you intend to sync it. Merging changes what the next syn
 
 Do these in order. Each step has a check.
 
-The `infisical-cnpg-cluster` database has daily volume snapshot backups. Without the database, the keys alone bring back an empty Infisical.
+The `infisical-cnpg-cluster` database has daily backups. With `barmanCloudBackup`, the S3 key comes from this same Infisical, so keep a copy of the key and the bucket name outside Infisical. Without that copy, you cannot restore after a full loss. Without the database, the keys alone bring back an empty Infisical.
 
 1. Argo CD is installed (public `argocd` chart).
    ```sh
