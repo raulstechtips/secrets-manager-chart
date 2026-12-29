@@ -2,7 +2,7 @@ apiVersion: v2
 name: infisical
 description: "Infisical wrapper chart: upstream infisical-standalone plus SMTP secret sync and Traefik IngressRoute."
 type: application
-version: 1.1.1
+version: 1.2.0-main-58fd1-18
 dependencies:
   - name: redis
     version: 0.1.0
