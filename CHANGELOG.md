@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependency upgrade:
+    - Upgrade infisical from `v0.167.26-release-1adf6-1` to `v0.167.29-release-da068-1`
+
 - [DEVSECOPS-253](https://raulstechtips.atlassian.net/browse/DEVSECOPS-253)
   - Upgrade the `cnpg-cluster` chart from `1.0.1` to the pre-release `1.1.0-feature-253-08fb4-2`. It adds Barman Cloud backups to S3 (`cnpg-cluster.barmanCloudBackup`), which are off by default. The Longhorn backups stay on by default.
 
