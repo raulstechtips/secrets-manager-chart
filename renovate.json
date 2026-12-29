@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    {
+      "description": "Our secrets-manager builds have tags such as v0.167.29-release-da068-1. The shared rules turn off our own images, because pipelines write their tags, but no pipeline writes this one. The commit hash is not a part of the version",
+      "matchManagers": ["helm-values"],
+      "matchPackageNames": ["ghcr.io/raulstechtips/secrets-manager"],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-release-[0-9a-f]+-(?<build>\\d+)$",
+      "enabled": true
+    }
+  ]
+}
