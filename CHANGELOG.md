@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+### Fixed
+
+## [1.2.0] - 2026-12-29
+
+### Changed
+
 - Dependency updates
   - Upgrade the `cnpg-cluster` chart from `1.1.0-feature-253-08fb4-2` to `1.1.0`.
   - Upgrade the `infisical-standalone` chart from `1.12.16` to `1.12.19`.
@@ -21,8 +27,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [DEVSECOPS-253](https://raulstechtips.atlassian.net/browse/DEVSECOPS-253)
   - Upgrade the `cnpg-cluster` chart from `1.0.1` to the pre-release `1.1.0-feature-253-08fb4-2`. It adds Barman Cloud backups to S3 (`cnpg-cluster.barmanCloudBackup`), which are off by default. The Longhorn backups stay on by default.
-
-### Fixed
 
 ## [1.1.1] - 2026-12-26
 
@@ -77,7 +81,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [DEVSECOPS-190](https://raulstechtips.atlassian.net/browse/DEVSECOPS-190)
     - Add our custom Redis chart as a dependency.
 
-[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.1.1...HEAD
+[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.2.0...HEAD
+[1.2.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.1.1...1.2.0
 [1.1.1]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.1.0...1.1.1
 [1.1.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/0.1.0...1.0.0
