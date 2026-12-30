@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependency upgrade:
+    - Upgrade infisical from `v0.167.29-release-da068-1` to `v0.167.31-release-7728d-1`
+
 ### Fixed
 
 ## [1.2.1] - 2026-12-30
