@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependency updates
+  - Upgrade the `ghcr.io/raulstechtips/secrets-manager` image from `v0.167.31-release-7728d-1` to `v0.167.32-release-7b4a3-1`.
+
 ### Fixed
 
 ## [1.3.0] - 2026-12-30
