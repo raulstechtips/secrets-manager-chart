@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [1.4.0] - 2026-12-30
+
+### Added
+
 - [DEVSECOPS-31](https://raulstechtips.atlassian.net/browse/DEVSECOPS-31)
   - Add `renovate.json`, so that Renovate opens PRs for new builds of the `secrets-manager` image.
 
@@ -19,8 +27,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Dependency updates
   - Upgrade `jenkins-shared-library` from `1.3.0` to `2.1.1`.
-
-### Fixed
 
 ## [1.3.0] - 2026-12-30
 
@@ -104,7 +110,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [DEVSECOPS-190](https://raulstechtips.atlassian.net/browse/DEVSECOPS-190)
     - Add our custom Redis chart as a dependency.
 
-[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.3.0...HEAD
+[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.4.0...HEAD
+[1.4.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.2.1...1.3.0
 [1.2.1]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.2.0...1.2.1
 [1.2.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.1.1...1.2.0
