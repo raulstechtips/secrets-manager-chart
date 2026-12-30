@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- [DEVSECOPS-31](https://raulstechtips.atlassian.net/browse/DEVSECOPS-31)
+  - Add `renovate.json`, so that Renovate opens PRs for new builds of the `secrets-manager` image.
+
 ### Changed
 
 ### Fixed
