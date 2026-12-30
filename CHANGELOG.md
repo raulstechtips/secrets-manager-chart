@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependency updates
+  - Upgrade `jenkins-shared-library` from `1.3.0` to `2.1.1`.
+
 ### Fixed
 
 ## [1.3.0] - 2026-12-30
