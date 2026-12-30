@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+## [1.3.0] - 2026-12-30
+
+### Changed
+
+- Dependency upgrade:
+    - Upgrade infisical from `v0.167.29-release-da068-1` to `v0.167.31-release-7728d-1`
+
 ## [1.2.1] - 2026-12-30
 
 ### Changed
@@ -91,7 +98,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [DEVSECOPS-190](https://raulstechtips.atlassian.net/browse/DEVSECOPS-190)
     - Add our custom Redis chart as a dependency.
 
-[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.2.1...HEAD
+[Unreleased]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.3.0...HEAD
+[1.3.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.2.1...1.3.0
 [1.2.1]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.2.0...1.2.1
 [1.2.0]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.1.1...1.2.0
 [1.1.1]: https://github.com/raulstechtips/secrets-manager-chart/compare/1.1.0...1.1.1
