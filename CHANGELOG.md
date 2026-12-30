@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Dependency updates
+  - Upgrade the `ghcr.io/raulstechtips/secrets-manager` image from `v0.167.31-release-7728d-1` to `v0.167.32-release-7b4a3-1`.
+
+- Dependency updates
   - Upgrade `jenkins-shared-library` from `1.3.0` to `2.1.1`.
 
 ### Fixed
